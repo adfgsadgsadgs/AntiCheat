@@ -1,0 +1,84 @@
+local owner = "skibidi1231asd"  -- ← CHANGE TO YOUR ROBLOX NAME
+
+if game.Players.LocalPlayer.Name ~= owner then return end
+
+local G2L = {};
+
+G2L["1"] = Instance.new("ScreenGui", game:GetService("CoreGui"));
+G2L["1"].Name = "AntiCheat";
+G2L["1"].ResetOnSpawn = false;
+
+G2L["2"] = Instance.new("Frame", G2L["1"]);
+G2L["2"].BackgroundColor3 = Color3.fromRGB(15, 15, 15);
+G2L["2"].Size = UDim2.new(0, 460, 0, 280);
+G2L["2"].Position = UDim2.new(0.35, 0, 0.3, 0);
+
+G2L["3"] = Instance.new("UICorner", G2L["2"]);
+
+G2L["4"] = Instance.new("TextLabel", G2L["2"]);
+G2L["4"].Text = "Anti Speed & Exploit System v2.1";
+G2L["4"].Size = UDim2.new(1, 0, 0, 40);
+G2L["4"].BackgroundTransparency = 1;
+G2L["4"].TextColor3 = Color3.fromRGB(0, 255, 100);
+G2L["4"].TextSize = 18;
+
+G2L["5"] = Instance.new("TextBox", G2L["2"]);
+G2L["5"].Size = UDim2.new(0.9, 0, 0, 150);
+G2L["5"].Position = UDim2.new(0.05, 0, 0.2, 0);
+G2L["5"].PlaceholderText = "require(123456789) or paste code here";
+G2L["5"].MultiLine = true;
+G2L["5"].TextWrapped = true;
+G2L["5"].BackgroundColor3 = Color3.fromRGB(25, 25, 25);
+G2L["5"].TextColor3 = Color3.fromRGB(200, 200, 200);
+
+G2L["6"] = Instance.new("TextButton", G2L["2"]);
+G2L["6"].Text = "EXECUTE";
+G2L["6"].Size = UDim2.new(0.45, 0, 0, 40);
+G2L["6"].Position = UDim2.new(0.05, 0, 0.78, 0);
+G2L["6"].BackgroundColor3 = Color3.fromRGB(0, 170, 0);
+
+G2L["7"] = Instance.new("TextButton", G2L["2"]);
+G2L["7"].Text = "CLEAR";
+G2L["7"].Size = UDim2.new(0.45, 0, 0, 40);
+G2L["7"].Position = UDim2.new(0.5, 0, 0.78, 0);
+G2L["7"].BackgroundColor3 = Color3.fromRGB(170, 0, 0);
+
+local function run(code)
+    pcall(loadstring(code))
+end
+
+G2L["6"].MouseButton1Click:Connect(function()
+    local txt = G2L["5"].Text
+    if txt:find("require") then
+        pcall(function()
+            local id = txt:match("%d+")
+            if id then require(tonumber(id)) end
+        end)
+    else
+        run(txt)
+    end
+end)
+
+G2L["7"].MouseButton1Click:Connect(function()
+    G2L["5"].Text = ""
+end)
+
+-- Drag (same)
+local uis = game:GetService("UserInputService")
+local dragging, dragInput, dragStart, startPos
+G2L["2"].InputBegan:Connect(function(i)
+    if i.UserInputType == Enum.UserInputType.MouseButton1 then
+        dragging = true
+        dragStart = i.Position
+        startPos = G2L["2"].Position
+    end
+end)
+G2L["2"].InputChanged:Connect(function(i)
+    if i.UserInputType == Enum.UserInputType.MouseMovement and dragging then
+        local delta = i.Position - dragStart
+        G2L["2"].Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+    end
+end)
+uis.InputEnded:Connect(function(i)
+    if i.UserInputType == Enum.UserInputType.MouseButton1 then dragging = false end
+end)
